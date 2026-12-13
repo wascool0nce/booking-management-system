@@ -1,7 +1,7 @@
 [project]
 name = "booking-management-system"
 version = "0.1.0"
-description = "Сервис бронирования билетов"
+description = "Сервис бронирования номеров в отелях"
 readme = "README.md"
 authors = [
     { name = "Maxim", email = "m.demchenko2001@gmail.com" }
@@ -10,12 +10,14 @@ requires-python = ">=3.14"
 dependencies = [
     "alembic>=1.20.1",
     "asyncpg>=0.32.0",
+    "fastapi>=0.168.0",
     "pydantic-settings>=2.16.2",
-    "sqlalchemy>=2.1.8",
+    "sqlalchemy[asyncio]>=2.1.8",
+    "uvicorn>=0.56.0",
 ]
 
 [project.scripts]
-booking-management-system = "booking_management_system:main"
+booking-management-system = "booking_management_system.main:main"
 
 [build-system]
 requires = ["uv_build>=0.12.15,<0.13.0"]

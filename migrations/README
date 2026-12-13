@@ -1,0 +1,14 @@
+Команды из корня проекта при запущенной PostgreSQL и настроенном .env
+
+Применить миграции:
+    uv run alembic upgrade head
+
+Проверить текущую версию и соответствие базы моделям:
+    uv run alembic current
+    uv run alembic check
+
+После изменения моделей импортировать новые модели в migrations/env.py
+и создать миграцию:
+    uv run alembic revision --autogenerate -m "описание изменений"
+
+Перед применением проверить созданный файл в migrations/versions.
