@@ -1,8 +1,8 @@
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal
 from uuid import UUID, uuid4
 
-from sqlalchemy import CheckConstraint, ForeignKey, Numeric, false
+from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Numeric, false
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from booking_management_system.database import Base
@@ -24,5 +24,8 @@ class Booking(Base):
     check_out: Mapped[date]
     total_price: Mapped[Decimal] = mapped_column(Numeric(12, 2))
     is_confirmed: Mapped[bool] = mapped_column(server_default=false())
+
+    expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    notification: Mapped[str | None]
 
     room: Mapped[Room] = relationship(lazy="selectin")

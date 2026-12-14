@@ -1,8 +1,8 @@
-"""initial_schema
+"""Создание таблиц пользователей, номеров, бронирований и просмотров.
 
-Revision ID: 0a055e43b7d4
-Revises:
-Create Date: 2026-12-13 12:30:38.844962
+Идентификатор миграции: 0a055e43b7d4
+Предыдущая миграция:
+Дата создания: 2026-12-13 12:30:38.844962
 
 """
 from typing import Sequence, Union
@@ -11,7 +11,7 @@ from alembic import op
 import sqlalchemy as sa
 
 
-# revision identifiers, used by Alembic.
+# Идентификаторы миграций для Alembic.
 revision: str = '0a055e43b7d4'
 down_revision: Union[str, Sequence[str], None] = None
 branch_labels: Union[str, Sequence[str], None] = None
@@ -19,7 +19,7 @@ depends_on: Union[str, Sequence[str], None] = None
 
 
 def upgrade() -> None:
-    """Upgrade schema."""
+    """Применить изменения схемы."""
     op.create_table('users',
         sa.Column('id', sa.Uuid(), nullable=False),
         sa.Column('first_name', sa.String(), nullable=False),
@@ -69,7 +69,7 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    """Downgrade schema."""
+    """Отменить изменения схемы."""
     op.drop_table('room_views')
     op.drop_table('bookings')
     op.drop_table('rooms')
